@@ -14,6 +14,18 @@ public class ChloeLibrary {
         books.add(book);
         System.out.println("Book added to library!;)");
     }
+    public boolean addbook(String title, String author) {
+        if (title == null || author == null ||
+                title.trim().isEmpty() || author.trim().isEmpty()) {
+            return false;
+        }
+        String cleanId = title.trim();
+        if (findByTitle(cleanTitle) != null && findByAuthor(cleanAuthor)) {
+            return false;
+        }
+        books.add(new Book(clean, author.trim()));
+        return true;
+    }
 
     // Method to display all books in library
     public void displayBooks() {
