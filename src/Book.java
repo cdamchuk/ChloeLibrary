@@ -9,7 +9,7 @@ public class Book {
     private String title;
     private String author;
     private String originStory;
-    private String dateAdded;
+    private LocalDate dateAdded;
     private int rating;
     private int readCount;
     private String coverImage;
