@@ -31,28 +31,41 @@ public class Book {
         library = new ArrayList<>();
     }
 
-    // Method to display ReadCount
-    public void displayReadCount() {
-        System.out.println("Read Count: " + readCount);
+    // Getters
+    public String getTitle() {
+        return title;
     }
 
-    // Method to display date added
-    public void displayDateAdded() {
-        System.out.println("Date Added: " + dateAdded);
+    public String getAuthor() {
+        return author;
     }
 
-    // Method to display origin story
-    public void displayOriginStory() {
-        System.out.println("Origin Story: " + originStory);
+    public String getOriginStory() {
+        return originStory;
     }
 
-    //Method to display all book details
-    public void displayBook() {
-        System.out.println("Title: " + title);
-        System.out.println("Author: " + author);
-        System.out.println("Rating: " + rating);
-        System.out.println("Read Count: " + readCount);
-        System.out.println("Date Added: " + dateAdded);
-        System.out.println("Origin Story: " + originStory);
+    public LocalDate getDateAdded() {
+        return dateAdded;
+    }
+
+    public int getRating() {
+        return rating;
+    }
+
+    public String getCoverImage() {
+        return coverImage;
+    }
+
+    // Setters
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+
+    public void recordRead() {
+        readCount++;
+    }
+
+    public String displayLine() {
+        return title + " By: " + author + " Rating: " + rating + " Read Count: " + readCount;
     }
 }
