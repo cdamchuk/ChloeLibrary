@@ -1,5 +1,13 @@
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+
 
 public class ChloeLibrary {
     private final ArrayList<Book> books;
@@ -132,4 +140,107 @@ public class ChloeLibrary {
 
         return result.toString();
     }
+
+    public void saveToFile(Path file) throws IOException {
+        try (BufferedWriter writer =
+                     Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            for (Book book : books) {
+                writer.write(encode(book.getTitle()));
+                writer.write("\t");
+                writer.write(encode(book.getAuthor()));
+                writer.write("\t");
+                writer.write(encode(book.getOriginStory()));
+                writer.write("\t");
+                writer.write(book.getDateAdded() == null
+                        ? "" : book.getDateAdded().toString());
+                writer.write("\t");
+                writer.write(Integer.toString(book.getRating()));
+                writer.write("\t");
+                writer.write(Integer.toString(book.getReadCount()));
+                writer.write("\t");
+                writer.write(encode(book.getCoverImage()));
+                writer.newLine();
+            }
+        }
+    }
+
+    public void loadFromFile(Path file) throws IOException {
+        if (!Files.exists(file)) {
+            return; // First run: no saved file yet.
+        }
+
+        ArrayList<Book> loadedBooks = new ArrayList<>();
+
+        try (BufferedReader reader =
+                     Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                String[] fields = line.split("\t", -1);
+                if (fields.length != 7) {
+                    throw new IOException("Invalid book data in file.");
+                }
+
+                try {
+                    String title = decode(fields[0]);
+                    String author = decode(fields[1]);
+                    String originStory = decode(fields[2]);
+                    LocalDate dateAdded = fields[3].isEmpty()
+                            ? null : LocalDate.parse(fields[3]);
+                    int rating = Integer.parseInt(fields[4]);
+                    int readCount = Integer.parseInt(fields[5]);
+                    String coverImage = decode(fields[6]);
+
+                    loadedBooks.add(new Book(title, author, originStory,
+                            dateAdded, rating, readCount, decode(fields[6])));
+                } catch (IllegalArgumentException ex) {
+                    throw new IOException("Invalid book data in file.", ex);
+                }
+            }
+        }
+
+        // Replace the collection only after the whole file loads successfully.
+        books.clear();
+        books.addAll(loadedBooks);
+    }
+
+    private static String encode(String value) {
+        if (value == null) {
+            return "";
+        }
+
+        return value.replace("\\", "\\\\")
+                .replace("\t", "\\t")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r");
+    }
+
+    private static String decode(String value) {
+        StringBuilder result = new StringBuilder();
+        boolean escaped = false;
+
+        for (char ch : value.toCharArray()) {
+            if (escaped) {
+                switch (ch) {
+                    case 't' -> result.append('\t');
+                    case 'n' -> result.append('\n');
+                    case 'r' -> result.append('\r');
+                    case '\\' -> result.append('\\');
+                    default -> result.append(ch);
+                }
+                escaped = false;
+            } else if (ch == '\\') {
+                escaped = true;
+            } else {
+                result.append(ch);
+            }
+        }
+
+        if (escaped) {
+            result.append('\\');
+        }
+
+        return result.toString();
+    }
+
 }

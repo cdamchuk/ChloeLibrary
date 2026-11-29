@@ -1,21 +1,26 @@
 // Creating main class
 
 // Importing
-import java.util.ArrayList;
 import javax.swing.SwingUtilities;
-import java.time.LocalDate;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class Main {
-    ArrayList<Book> books = new ArrayList<>();
-
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            // Create ONE register to store the repair jobs in memory. Do not create a new register every time a button is pressed.
+            // Create ONE library, load its saved books, and pass it to the GUI.
+            Path dataFile = Path.of("books.txt");
             ChloeLibrary library = new ChloeLibrary();
-            ChloeLibraryFrame frame = new ChloeLibraryFrame(book);
+
+            try {
+                library.loadFromFile(dataFile);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+
+            ChloeLibraryFrame frame = new ChloeLibraryFrame(library);
             frame.setVisible(true);
-
-
         });
     }
 }
+

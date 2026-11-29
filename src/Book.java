@@ -19,6 +19,10 @@ public class Book {
 
 
     // Adding constructor
+    public Book(String title, String author) {
+        this(title, author, "", LocalDate.now(), 0, 0, "");
+    }
+
     public Book(String title, String author, String originStory, LocalDate dateAdded, int rating, int readCount, String coverImage) {
         this.title = title;
         this.author = author;
@@ -54,6 +58,10 @@ public class Book {
 
     public String getCoverImage() {
         return coverImage;
+    }
+
+    public int getReadCount() {
+        return readCount;
     }
 
     // Setters
