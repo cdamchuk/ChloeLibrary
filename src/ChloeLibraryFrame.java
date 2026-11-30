@@ -13,15 +13,13 @@ public class ChloeLibraryFrame extends JFrame {
     private final JTextField titleField = new JTextField(22);
     private final JTextField authorField = new JTextField(22);
     private final JTextArea originStoryArea = new JTextArea(3, 22);
-    private final JTextField dateAddedField =
-            new JTextField(LocalDate.now().toString(), 22);
+    private final JTextField dateAddedField = new JTextField(LocalDate.now().toString(), 22);
     private final JTextField ratingField = new JTextField("0", 22);
     private final JTextField readCountField = new JTextField("0", 22);
     private final JTextField coverImageField = new JTextField(18);
 
     // Components for showing the cover, books and status
-    private final JLabel coverPreview =
-            new JLabel("No cover selected", SwingConstants.CENTER);
+    private final JLabel coverPreview = new JLabel("No cover selected", SwingConstants.CENTER);
     private final JTextArea outputArea = new JTextArea(12, 45);
     private final JLabel statusLabel = new JLabel("Ready.");
 
@@ -58,11 +56,9 @@ public class ChloeLibraryFrame extends JFrame {
         JScrollPane storyScroll = new JScrollPane(originStoryArea);
         addFormRow(formPanel, c, 2, "Origin story:", storyScroll);
 
-        addFormRow(formPanel, c, 3, "Date added (YYYY-MM-DD):",
-                dateAddedField);
+        addFormRow(formPanel, c, 3, "Date added (YYYY-MM-DD):", dateAddedField);
         addFormRow(formPanel, c, 4, "Rating (whole number):", ratingField);
-        addFormRow(formPanel, c, 5, "Read count (whole number):",
-                readCountField);
+        addFormRow(formPanel, c, 5, "Read count (whole number):", readCountField);
 
         // Adding a button to choose a cover image from the computer
         JButton browseButton = new JButton("Choose image...");
@@ -87,8 +83,7 @@ public class ChloeLibraryFrame extends JFrame {
         // Connecting the buttons to their actions
         addButton.addActionListener(e -> handleAdd());
         viewButton.addActionListener(e -> showAllBooks());
-        sortButton.addActionListener(e -> {
-            outputArea.setText(library.listBooksByTitle());
+        sortButton.addActionListener(e -> {outputArea.setText(library.listBooksByTitle());
             statusLabel.setText("Books sorted by title.");
         });
         searchButton.addActionListener(e -> handleSearch());
@@ -135,11 +130,11 @@ public class ChloeLibraryFrame extends JFrame {
 
     // Letting the user choose a cover image and showing its preview
     private void chooseCoverImage() {
-        JFileChooser chooser = new JFileChooser();
+        JFileChooser chooser = new JFileChooser(Path.of("images").toFile());
         int result = chooser.showOpenDialog(this);
 
         if (result == JFileChooser.APPROVE_OPTION) {
-            String path = chooser.getSelectedFile().getAbsolutePath();
+            String path = chooser.getSelectedFile().getPath();
             coverImageField.setText(path);
             updateCoverPreview(path);
         }
