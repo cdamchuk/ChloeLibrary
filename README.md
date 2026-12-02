@@ -31,4 +31,5 @@ Developed as a Java programming project.
 
 Image of Application:
 
-<img width="737" height="741" alt="GUI_in_action" src="https://github.com/user-attachments/assets/2ce805f3-f2c7-4a5a-b734-d7d0a0c95afa" />
+<img width="737" height="741" alt="GUI_in_action" src="https://github.com/user-attachments/assets/ae07b7c6-a6f1-46ae-967b-ee0f471ab0fc" />
+
