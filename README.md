@@ -19,8 +19,6 @@ Technologies Used:
   - ArrayList
   - Git & GitHub
 
-Project Structure:
-
 How to Run the Project:
 1. Clone or download the repository
 2. Open the project in your java IDE
@@ -32,3 +30,4 @@ Author:
 Developed as a Java programming project.
 
 Image of Application:
+<img width="737" height="741" alt="GUI_in_action" src="https://github.com/user-attachments/assets/2ce805f3-f2c7-4a5a-b734-d7d0a0c95afa" />
