@@ -7,8 +7,6 @@ Features:
   - Search by Title: Find books using the titles.
   - Search by Author: Find books written by a particular author.
   - Sort by Title: Display books alphabetically by title.
-  - Sort by Author: Display books alphabetically by author.
-  - Top 10 Books: Display the ten highest-rated books.
   - Book Information: Display read count, date added and origin story.
   - Book Cover Images: Display individual book cover images in the GUI.
 
